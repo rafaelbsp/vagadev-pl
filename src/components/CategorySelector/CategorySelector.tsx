@@ -1,5 +1,6 @@
 import React, {useState, useEffect} from 'react'; 
-import axios from "axios";
+
+import { getGamesByCategory } from '../../services/gamesApi';
 
 import iconTittle from '../../assets/svgs/iconTitle.svg'
 import arrowGreen from '../../assets/svgs/arrowGreen.svg'
@@ -13,27 +14,13 @@ export default function CategorySelector( ) {
     const [openDrop, setOpenDrop] = useState(false);
 
     useEffect(() => {
-
-        const options = {
-            method: 'GET',
-            url: 'https://free-to-play-games-database.p.rapidapi.com/api/games',
-            params: {category: `${category}`},
-            headers: {
-                'X-RapidAPI-Key': '0c6f94a3b9msh37ab2dae7538d53p1d1a29jsn5ef5c21ee465',
-                'X-RapidAPI-Host': 'free-to-play-games-database.p.rapidapi.com'
-            }
-        };
-
-        axios.request(options).then(function (response) {
-
-            setDataGames(response.data)
-
-        }).catch(function (error) {
-
-            console.error(error);
-
-        });
-
+        getGamesByCategory(category)
+            .then((games) => {
+                setDataGames(games);
+            })
+            .catch((error) => {
+                console.error(error);
+            });
     }, [category]);
 
     return (
